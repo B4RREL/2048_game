@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        background-color: #f0f0f0;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+
+    }
+
+    .scoreDisplay {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    .scoreDisplay h1 {
+        font-family: "Inter", sans-serif; /* Match the font used in the button */
+        font-size: 24px; /* Adjust font size */
+        font-weight: 500; /* Match the weight of the button text */
+        color:#333; /* White color to contrast with the background */
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* Add subtle shadow for better visibility */
+    }
+    .gridBox {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 100px);
+        grid-template-rows: repeat(4, 100px);
+        margin-bottom: 20px;
+    }
+    .card{
+        border-radius: 20px;
+        padding: 5px;
+        box-shadow: rgba(151, 65, 252, 0.2) 0 15px 30px -5px;
+        background-image: linear-gradient(144deg,#AF40FF, #5B42F3 50%,#00DDEB);
+    }
+    .cell {
+        width: 100px;
+        height: 100px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        cursor: pointer;
+        background: rgb(5, 6, 45);
+        border-radius: 17px;
+        width: 100%;
+        height: 100%;
+    }
+    /* From Uiverse.io by FColombati */
+.button {
+  all: unset;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  position: relative;
+  border-radius: 100em;
+  background-color: rgba(0, 0, 0, 0.75);
+  box-shadow:
+    -0.15em -0.15em 0.15em -0.075em rgba(5, 5, 5, 0.25),
+    0.0375em 0.0375em 0.0675em 0 rgba(5, 5, 5, 0.1);
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: calc(100% + 0.3em);
+  height: calc(100% + 0.3em);
+  top: -0.15em;
+  left: -0.15em;
+  border-radius: inherit;
+  background: linear-gradient(
+    -135deg,
+    rgba(5, 5, 5, 0.5),
+    transparent 20%,
+    transparent 100%
+  );
+  filter: blur(0.0125em);
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+}
+
+.button .button-outer {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  transition: box-shadow 300ms ease;
+  will-change: box-shadow;
+  box-shadow:
+    0 0.05em 0.05em -0.01em rgba(5, 5, 5, 1),
+    0 0.01em 0.01em -0.01em rgba(5, 5, 5, 0.5),
+    0.15em 0.3em 0.1em -0.01em rgba(5, 5, 5, 0.25);
+}
+
+.button:hover .button-outer {
+  box-shadow:
+    0 0 0 0 rgba(5, 5, 5, 1),
+    0 0 0 0 rgba(5, 5, 5, 0.5),
+    0 0 0 0 rgba(5, 5, 5, 0.25);
+}
+
+.button-inner {
+  --inset: 0.035em;
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1em 1.5em;
+  background-image: linear-gradient(
+    135deg,
+    rgba(230, 230, 230, 1),
+    rgba(180, 180, 180, 1)
+  );
+  transition:
+    box-shadow 300ms ease,
+    clip-path 250ms ease,
+    background-image 250ms ease,
+    transform 250ms ease;
+  will-change: box-shadow, clip-path, background-image, transform;
+  overflow: clip;
+  clip-path: inset(0 0 0 0 round 100em);
+  box-shadow:
+        /* 1 */
+    0 0 0 0 inset rgba(5, 5, 5, 0.1),
+    /* 2 */ -0.05em -0.05em 0.05em 0 inset rgba(5, 5, 5, 0.25),
+    /* 3 */ 0 0 0 0 inset rgba(5, 5, 5, 0.1),
+    /* 4 */ 0 0 0.05em 0.2em inset rgba(255, 255, 255, 0.25),
+    /* 5 */ 0.025em 0.05em 0.1em 0 inset rgba(255, 255, 255, 1),
+    /* 6 */ 0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+    /* 7 */ -0.075em -0.25em 0.25em 0.1em inset rgba(5, 5, 5, 0.25);
+}
+
+.button:hover .button-inner {
+  clip-path: inset(
+    clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px)
+      clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px) round 100em
+  );
+  box-shadow:
+        /* 1 */
+    0.1em 0.15em 0.05em 0 inset rgba(5, 5, 5, 0.75),
+    /* 2 */ -0.025em -0.03em 0.05em 0.025em inset rgba(5, 5, 5, 0.5),
+    /* 3 */ 0.25em 0.25em 0.2em 0 inset rgba(5, 5, 5, 0.5),
+    /* 4 */ 0 0 0.05em 0.5em inset rgba(255, 255, 255, 0.15),
+    /* 5 */ 0 0 0 0 inset rgba(255, 255, 255, 1),
+    /* 6 */ 0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+    /* 7 */ -0.075em -0.12em 0.2em 0.1em inset rgba(5, 5, 5, 0.25);
+}
+
+.button .button-inner span {
+  position: relative;
+  z-index: 4;
+  font-family: "Inter", sans-serif;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0);
+  background-image: linear-gradient(
+    135deg,
+    rgba(25, 25, 25, 1),
+    rgba(75, 75, 75, 1)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: transform 250ms ease;
+  display: block;
+  will-change: transform;
+  text-shadow: rgba(0, 0, 0, 0.1) 0 0 0.1em;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.button:hover .button-inner span {
+  transform: scale(0.975);
+}
+
+.button:active .button-inner {
+  transform: scale(0.975);
+}
+
+
+    /* From Uiverse.io by dylanharriscameron */
+.scoreDisplay {
+  position: relative;
+  width: 200px;
+  height: 50px;
+  border-radius: 14px;
+  z-index: 1111;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
+  ;
+}
+
+.bg {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 5px;
+  left: 5px;
+  width: 190px;
+  height: 40px;
+  z-index: 2;
+  background: rgba(255, 255, 255, .95);
+  backdrop-filter: blur(24px);
+  border-radius: 10px;
+  overflow: hidden;
+  outline: 2px solid white;
+}
+
+.blob {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: #ff0000;
+  opacity: 1;
+  filter: blur(12px);
+  animation: blob-bounce 5s infinite ease;
+}
+
+ @media (max-width: 200px) {
+        .grid {
+            grid-template-columns: repeat(4, 40px); /* Smaller grid cells */
+            grid-template-rows: repeat(4, 40px);
+            gap: 3px; /* Reduce spacing between cells */
+        }
+        .card {
+            width: 42px; /* Adjust card size */
+            height: 44px;
+            border-radius: 6px;
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cell {
+            width: 40px;
+            height: 40px;
+            font-size: 12px; /* Smaller font size */
+            border-radius: 5px;
+        }
+
+        .scoreDisplay h1 {
+            font-size: 14px; /* Smaller font size for score */
+        }
+
+        .button {
+        padding: 0.4em 0.8em; /* Reduce padding for smaller screens */
+        font-size: 10px; /* Reduce font size */
+        box-shadow:
+            -0.05em -0.05em 0.05em -0.025em rgba(5, 5, 5, 0.25),
+            0.0125em 0.0125em 0.025em 0 rgba(5, 5, 5, 0.1); /* Scale down shadow */
+    }
+
+    .button-inner {
+        padding: 0.4em 0.6em; /* Adjust inner padding */
+        box-shadow:
+            0 0 0 0 inset rgba(5, 5, 5, 0.1),
+            -0.02em -0.02em 0.02em 0 inset rgba(5, 5, 5, 0.25),
+            0 0 0 0 inset rgba(5, 5, 5, 0.1),
+            0 0 0.02em 0.08em inset rgba(255, 255, 255, 0.25),
+            0.01em 0.02em 0.04em 0 inset rgba(255, 255, 255, 1),
+            0.05em 0.05em 0.05em inset rgba(255, 255, 255, 0.25),
+            -0.03em -0.1em 0.1em 0.04em inset rgba(5, 5, 5, 0.25); /* Scale down inset shadows */
+    }
+
+    .button .button-inner span {
+        font-size: 8px; /* Reduce text size */
+    }
+
+    .button .button-outer {
+        box-shadow:
+            0 0.02em 0.02em -0.005em rgba(5, 5, 5, 1),
+            0 0.005em 0.005em -0.005em rgba(5, 5, 5, 0.5),
+            0.05em 0.1em 0.03em -0.005em rgba(5, 5, 5, 0.25); /* Scale down outer shadow */
+    }
+
+    }
+
+@keyframes blob-bounce {
+  0% {
+    transform: translate(-100%, -100%) translate3d(0, 0, 0);
+  }
+
+  25% {
+    transform: translate(-100%, -100%) translate3d(100%, 0, 0);
+  }
+
+  50% {
+    transform: translate(-100%, -100%) translate3d(100%, 100%, 0);
+  }
+
+  75% {
+    transform: translate(-100%, -100%) translate3d(0, 100%, 0);
+  }
+
+  100% {
+    transform: translate(-100%, -100%) translate3d(0, 0, 0);
+  }
+}
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="scoreDisplay">
+        <div class="bg">
+            <h1>Score: <span id="score">0</span></h1>
+        </div>
+        <div class="blob"></div>
+    </div>
+    <div class="gridBox">
+        <div class="grid">
+            <div class="card"><div class="cell" id="0"></div></div>
+            <div class="card"><div class="cell" id="1"></div></div>
+            <div class="card"><div class="cell" id="2"></div></div>
+            <div class="card"><div class="cell" id="3"></div></div>
+            <div class="card"><div class="cell" id="4"></div></div>
+            <div class="card"><div class="cell" id="5"></div></div>
+            <div class="card"><div class="cell" id="6"></div></div>
+            <div class="card"><div class="cell" id="7"></div></div>
+            <div class="card"><div class="cell" id="8"></div></div>
+            <div class="card"><div class="cell" id="9"></div></div>
+            <div class="card"><div class="cell" id="10"></div></div>
+            <div class="card"><div class="cell" id="11"></div></div>
+            <div class="card"><div class="cell" id="12"></div></div>
+            <div class="card"><div class="cell" id="13"></div></div>
+            <div class="card"><div class="cell" id="14"></div></div>
+            <div class="card"><div class="cell" id="15"></div></div>
+        </div>
+        <button id="startButton" class="button">
+            <div class="button-outer">
+                <div class="button-inner">
+                <span>Start</span>
+                </div>
+            </div>
+        </button>
+    </div>
+</div>
+</body>
+<script>
+    const cells = document.querySelectorAll('.cell');
+    const box = document.querySelector('.grid');
+    const startButton = document.getElementById('startButton');
+    const scoreDisplay = document.getElementById('score');
+    let score = 0;
+    let row = [];
+    let matrix = [];
+    const colors = {
+        "": "#05062D",        // White
+        "2": "#CFE2F3",      // Light Blue
+        "4": "#93C47D",      // Light Green
+        "8": "#FFB366",      // Light Orange
+        "16": "#FF8C66",     // Darker Orange
+        "32": "#FF6B6B",     // Coral Red
+        "64": "#C370D8",     // Purple
+        "128": "#5DADE2",    // Blue
+        "256": "#45B39D",    // Turquoise
+        "512": "#F4D03F",    // Yellow
+        "1024": "#E67E22",   // Dark Orange
+        "2048": "#E74C3C"    // Red
+    }
+    const randomPosition = () => Math.floor(Math.random() * 4);
+
+
+
+    cells.forEach((cell, index) => {
+        cell.textContent = '';
+        row.push(cell);
+        if ((index + 1) % 4 === 0) {
+            matrix.push(row);
+            row = [];
+        }
+    });
+
+    // Define a startGame function
+    function startGame() {
+        score = 0;
+        // Clear the grid
+        matrix.forEach(row => {
+            row.forEach(cell => {
+                cell.textContent = '';
+            });
+        });
+
+        // Place the initial tiles
+        let firstPos = {
+            row: randomPosition(),
+            col: randomPosition()
+        };
+
+        let secondPos;
+
+    do {
+        secondPos = {
+            row: randomPosition(),
+            col: randomPosition()
+        };
+    } while (secondPos.row === firstPos.row && secondPos.col === firstPos.col);
+
+    matrix[firstPos.row][firstPos.col].textContent = 2;
+    matrix[secondPos.row][secondPos.col].textContent = 2;
+
+        updateUI();
+    }
+
+
+
+
+    function moveLeft(row) {
+        for (let i = 0; i < 3; i++) {
+            for(let i = 1; i < 4; i++) {
+                let current = row[i];
+                let mostLeft = row[i-1];
+                if (mostLeft.textContent === '') {
+                    mostLeft.textContent = current.textContent;
+                    current.textContent = '';
+                } else if (mostLeft.textContent === current.textContent && current.textContent !== '') {
+
+
+                }
+            }
+        }
+        updateUI();
+    }
+    function moveRight(row) {
+        for (let i = 0; i < 3; i++) {
+            for (let i = 2; i >= 0; i--){
+                let current = row[i];
+                let mostRight = row[i+1];
+                if (mostRight.textContent === '') {
+                    mostRight.textContent = current.textContent;
+                    current.textContent = '';
+                }
+
+            }
+        }
+        updateUI();
+    }
+
+    function moveUp(){
+        for(let c = 0; c < 4; c++){
+            let col = [matrix[0][c], matrix[1][c], matrix[2][c], matrix[3][c]];
+            /*
+            col1 = [div1, div5, div9, div13] => [0,1,2,3]
+            */
+            mergeLeft(col);
+        }
+    }
+
+    function moveDown(){
+        for(let c = 0; c < 4; c++){
+            let col = [matrix[0][c], matrix[1][c], matrix[2][c], matrix[3][c]];
+            mergeRight(col);
+        }
+    }
+
+    function mergeLeft(row) {
+        moveLeft(row);
+        for (let i = 1; i < 4; i++) {
+            let curr = row[i]
+            let prev = row[i-1]
+            if(curr.textContent == prev.textContent && curr.textContent != ""){
+                prev.textContent = parseInt(prev.textContent)*2;
+                score += parseInt(prev.textContent);
+                curr.textContent = '';
+            }
+        }
+        moveLeft(row);
+    }
+
+    function mergeRight(row) {
+        moveRight(row);
+        for (let i = 2; i >= 0; i--) {
+            let curr = row[i]
+            let next = row[i+1]
+            if(curr.textContent == next.textContent && curr.textContent != ""){
+                console.log(next.textContent);
+                next.textContent = parseInt(next.textContent)*2;
+                score += parseInt(next.textContent);
+                curr.textContent = '';
+            }
+        }
+    }
+
+    function getMatrixContents() {
+        return matrix.map(row => row.map(cell => cell.textContent));
+    }
+
+    function addRandomTile() {
+        let emptyCells = [];
+        matrix.forEach((row, rowIndex) => {
+            row.forEach((cell, colIndex) => {
+                if (cell.textContent === '') {
+                    emptyCells.push([rowIndex, colIndex]);
+                }
+            });
+        })
+
+        if (emptyCells.length === 0) return;
+       let [rowIndex, colIndex] = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+       matrix[rowIndex][colIndex].textContent = Math.random() < 0.9 ? 2 : 4;
+    }
+
+    let touchStartX=0, touchStartY=0, touchEndX=0, touchEndY=0;
+    document.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+
+    });
+
+    document.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].clientX;
+        touchEndY = e.changedTouches[0].clientY;
+
+        if (Math.abs(touchEndX - touchStartX) > Math.abs(touchEndY - touchStartY)) {
+        // Horizontal swipe
+        (touchEndX - touchStartX) < 0 ? moveBlocks({key: 'ArrowLeft'}) : moveBlocks({key: 'ArrowRight'});
+        } else {
+            // Vertical swipe
+            (touchEndY - touchStartY) < 0 ? moveBlocks({key: 'ArrowUp'}) : moveBlocks({key: 'ArrowDown'});
+        }
+
+    })
+
+    function moveBlocks(e) {
+
+        const oldState = getMatrixContents();
+        if (e.key === 'ArrowLeft') {
+            matrix.forEach(row => mergeLeft(row));
+        }
+        if (e.key === 'ArrowRight') {
+            matrix.forEach(row => mergeRight(row));
+        }
+
+        if (e.key === 'ArrowUp') {
+            moveUp();
+        }
+
+        if (e.key === 'ArrowDown') {
+            moveDown();
+        }
+
+        const newState = getMatrixContents();
+        if (JSON.stringify(oldState) !== JSON.stringify(newState))  {
+            addRandomTile();
+        }
+
+        updateUI();
+
+    }
+
+
+
+    document.addEventListener('keydown', moveBlocks);
+
+    // turn matrix into 1D array
+    // change bg color based on number
+    function updateUI() {
+        matrix.flat().forEach(cell => {
+            cell.style.backgroundColor = colors[cell.textContent];
+        });
+        scoreDisplay.textContent = score;
+    }
+    startButton.addEventListener('click', startGame);
+</script>
+</html>
